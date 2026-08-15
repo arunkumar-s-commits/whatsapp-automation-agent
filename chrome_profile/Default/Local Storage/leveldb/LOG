@@ -1,0 +1,5 @@
+2026/06/07-15:51:06.628 1abc Creating DB D:\whatsapp-automation-agent\chrome_profile\Default\Local Storage\leveldb since it was missing.
+2026/06/07-15:51:06.677 1abc Reusing MANIFEST D:\whatsapp-automation-agent\chrome_profile\Default\Local Storage\leveldb/MANIFEST-000001
+2026/06/07-16:08:08.160 33f4 Level-0 table #5: started
+2026/06/07-16:08:08.174 33f4 Level-0 table #5: 19452 bytes OK
+2026/06/07-16:08:08.179 33f4 Delete type=0 #3

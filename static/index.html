@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WhatsApp Automation Agent</title>
+    <link rel="stylesheet" href="static/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- SheetJS for Excel parsing -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <!-- Jspreadsheet CE -->
+    <script src="https://bossanova.uk/jspreadsheet/v4/jexcel.js"></script>
+    <link rel="stylesheet" href="https://bossanova.uk/jspreadsheet/v4/jexcel.css" type="text/css" />
+    <script src="https://jsuites.net/v4/jsuites.js"></script>
+    <link rel="stylesheet" href="https://jsuites.net/v4/jsuites.css" type="text/css" />
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar / Navigation -->
+        <nav class="sidebar">
+            <div class="logo">
+                <i class="fab fa-whatsapp"></i>
+                <h2>WAuto</h2>
+            </div>
+            <ul class="nav-links">
+                <li class="active"><a href="#"><i class="fas fa-home"></i> Dashboard</a></li>
+                <li><a href="#logs"><i class="fas fa-list-ul"></i> Logs</a></li>
+                <li><a href="#settings"><i class="fas fa-cog"></i> Settings</a></li>
+            </ul>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header>
+                <div class="header-title">
+                    <h1>Dashboard</h1>
+                    <p>Manage and monitor your automated WhatsApp messages</p>
+                </div>
+                <div class="header-controls">
+                    <div id="scheduler-status-indicator" class="status-indicator offline">
+                        <span class="dot"></span>
+                        <span class="text">Scheduler Offline</span>
+                    </div>
+                    <button id="btn-start" class="btn btn-primary"><i class="fas fa-play"></i> Start Scheduler</button>
+                    <button id="btn-stop" class="btn btn-danger" disabled><i class="fas fa-stop"></i> Stop Scheduler</button>
+                </div>
+            </header>
+
+            <!-- Stats Cards -->
+            <section class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon bg-blue"><i class="fas fa-envelope"></i></div>
+                    <div class="stat-info">
+                        <h3>Total</h3>
+                        <p id="stat-total">0</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon bg-yellow"><i class="fas fa-clock"></i></div>
+                    <div class="stat-info">
+                        <h3>Pending</h3>
+                        <p id="stat-pending">0</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon bg-green"><i class="fas fa-check-circle"></i></div>
+                    <div class="stat-info">
+                        <h3>Sent</h3>
+                        <p id="stat-sent">0</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon bg-red"><i class="fas fa-exclamation-circle"></i></div>
+                    <div class="stat-info">
+                        <h3>Failed</h3>
+                        <p id="stat-failed">0</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Data Entry Section -->
+            <section class="data-entry glass-panel">
+                <div class="panel-header">
+                    <h2><i class="fas fa-file-excel"></i> Bulk Import</h2>
+                    <p>Paste data from Excel. Format: Number [Tab] Message [Tab] Time (YYYY-MM-DD HH:MM:SS)</p>
+                </div>
+                <div class="input-area" style="overflow-x: auto; background-color: #fff; border-radius: 10px; margin-bottom: 1rem;">
+                    <div id="spreadsheet"></div>
+                </div>
+                <div class="actions">
+                    <input type="file" id="excel-file-input" accept=".xlsx, .xls, .csv" style="display: none;">
+                    <button id="btn-upload-excel" class="btn btn-primary"><i class="fas fa-file-upload"></i> Upload Excel / CSV</button>
+                    <button id="btn-import" class="btn btn-success"><i class="fas fa-file-import"></i> Import Data</button>
+                    <button id="btn-add-row" class="btn btn-secondary"><i class="fas fa-plus"></i> Add Row</button>
+                    <button id="btn-clear-textarea" class="btn btn-secondary"><i class="fas fa-eraser"></i> Clear</button>
+                </div>
+            </section>
+
+            <!-- Live Tracking Table -->
+            <section class="data-table-section glass-panel" id="logs">
+                <div class="panel-header flex-between">
+                    <h2><i class="fas fa-table"></i> Message Queue</h2>
+                    <button id="btn-refresh" class="btn btn-icon"><i class="fas fa-sync-alt"></i></button>
+                </div>
+                <div class="table-container">
+                    <table id="messages-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Number</th>
+                                <th>Message</th>
+                                <th>Scheduled Time</th>
+                                <th>Sent Time</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="messages-body">
+                            <!-- Rows will be populated by JS -->
+                            <tr>
+                                <td colspan="7" class="text-center text-muted">Loading data...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="static/script.js"></script>
+</body>
+</html>

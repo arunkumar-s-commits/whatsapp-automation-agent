@@ -1,0 +1,6 @@
+fastapi
+uvicorn
+sqlalchemy
+selenium
+webdriver-manager
+pandas
